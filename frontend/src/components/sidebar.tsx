@@ -1,0 +1,73 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { cn } from "@/lib/utils";
+import {
+  LayoutDashboard,
+  Users,
+  TrendingUp,
+  GitBranch,
+  DollarSign,
+  Bell,
+  FileText,
+  Settings,
+  Brain,
+  User,
+} from "lucide-react";
+
+const navigation = [
+  { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard, permission: "dashboard:read" },
+  { name: "Team Capacity", href: "/capacity", icon: Users, permission: "capacity:read" },
+  { name: "Demand Forecast", href: "/forecast", icon: TrendingUp, permission: "forecast:read" },
+  { name: "Scenario Modeler", href: "/scenarios", icon: GitBranch, permission: "scenarios:read" },
+  { name: "Cost Analysis", href: "/costs", icon: DollarSign, permission: "costs:read" },
+  { name: "Alerts", href: "/alerts", icon: Bell, permission: "alerts:read" },
+  { name: "Reports", href: "/reports", icon: FileText, permission: "reports:read" },
+  { name: "Admin", href: "/admin", icon: Settings, permission: "settings:read" },
+  { name: "AI Management", href: "/admin/ai", icon: Brain, permission: "prompts:read" },
+];
+
+export function Sidebar() {
+  const pathname = usePathname();
+
+  return (
+    <aside className="flex h-screen w-64 flex-col border-r bg-card">
+      <div className="flex h-16 items-center gap-2 border-b px-6">
+        <Brain className="h-8 w-8 text-primary" />
+        <span className="text-xl font-bold">CapPlanner</span>
+      </div>
+
+      <nav className="flex-1 space-y-1 px-3 py-4">
+        {navigation.map((item) => {
+          const isActive = pathname?.startsWith(item.href);
+          return (
+            <Link
+              key={item.name}
+              href={item.href}
+              className={cn(
+                "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                isActive
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+              )}
+            >
+              <item.icon className="h-5 w-5" />
+              {item.name}
+            </Link>
+          );
+        })}
+      </nav>
+
+      <div className="border-t p-4">
+        <Link
+          href="/profile"
+          className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent"
+        >
+          <User className="h-5 w-5" />
+          Profile
+        </Link>
+      </div>
+    </aside>
+  );
+}

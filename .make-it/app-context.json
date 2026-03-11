@@ -1,0 +1,110 @@
+{
+  "project_name": "CapPlanner",
+  "purpose": "An intelligent capacity planning system that uses AI to unify demand forecasting, real-time utilization, cost tracking, risk analysis, and scenario modeling into a single decision surface. Learns from historical data to get smarter over time.",
+  "app_type": "AI/ML application with dashboards",
+  "users": {
+    "audience": "internal",
+    "description": "Managers, Directors, SCRUM masters, finance/FinOps folks",
+    "estimated_count": "50-200"
+  },
+  "features": [
+    "Dashboard showing team capacity at a glance",
+    "AI-powered demand forecasting from historical patterns",
+    "Scenario modeling (what-if simulations)",
+    "Cost tracking tied to Oracle EBS financials",
+    "Alerts and notifications for over-capacity and at-risk projects",
+    "Leadership and finance reports"
+  ],
+  "integrations": [
+    "Jira (work items, sprints, velocity)",
+    "Oracle EBS (financials, budgets, actuals)",
+    "Tempo (timesheets, logged hours)",
+    "Entra ID (people, roles, org structure)"
+  ],
+  "stack": {
+    "frontend": "Next.js 14 + Tailwind CSS + shadcn/ui",
+    "backend": "FastAPI (Python 3.12)",
+    "database": "PostgreSQL 16",
+    "orm": "SQLAlchemy + asyncpg",
+    "cache": "Redis",
+    "validation_frontend": "Zod",
+    "validation_backend": "Pydantic v2",
+    "auth_library": "authlib"
+  },
+  "auth": {
+    "provider": "Azure AD (Entra ID)",
+    "method": "OIDC",
+    "session_store": "Redis"
+  },
+  "roles": {
+    "super_admin": {
+      "description": "Full access to everything, system configuration",
+      "permissions": ["*"]
+    },
+    "director": {
+      "description": "See all teams, approve budgets, configure settings",
+      "permissions": [
+        "dashboard:read", "capacity:read", "capacity:write",
+        "forecast:read", "forecast:run", "scenarios:read", "scenarios:create",
+        "costs:read", "costs:approve", "alerts:read", "alerts:manage",
+        "reports:read", "reports:create", "users:read", "settings:read", "settings:write",
+        "integrations:read", "ai:read"
+      ]
+    },
+    "manager": {
+      "description": "View team capacity, run forecasts, model scenarios",
+      "permissions": [
+        "dashboard:read", "capacity:read", "capacity:write",
+        "forecast:read", "forecast:run", "scenarios:read", "scenarios:create",
+        "alerts:read", "reports:read", "reports:create", "ai:read"
+      ]
+    },
+    "finance": {
+      "description": "Cost dashboards and financial reports",
+      "permissions": [
+        "dashboard:read", "capacity:read",
+        "costs:read", "costs:approve",
+        "reports:read", "reports:create", "ai:read"
+      ]
+    }
+  },
+  "multi_tenancy": false,
+  "ai_usage_level": "heavy",
+  "ai_features": [
+    "Demand forecasting (predictive ML from historical data)",
+    "Scenario modeling (what-if simulations with AI recommendations)",
+    "Prescriptive recommendations engine",
+    "Cost optimization suggestions",
+    "Risk assessment and scoring",
+    "Alert classification and prioritization",
+    "Report generation and summaries",
+    "Historical pattern learning and trend detection"
+  ],
+  "security_tier": "tier_2",
+  "deployment": {
+    "target": "Azure",
+    "infrastructure": "Terraform",
+    "containers": true,
+    "services": [
+      "Azure Container Apps",
+      "Azure Database for PostgreSQL Flexible Server",
+      "Azure Cache for Redis",
+      "Azure Key Vault",
+      "Azure OpenAI Service",
+      "Azure Monitor"
+    ]
+  },
+  "pages": [
+    "Login",
+    "Dashboard (main capacity overview)",
+    "Team Capacity",
+    "Demand Forecast",
+    "Scenario Modeler",
+    "Cost Analysis",
+    "Alerts & Notifications",
+    "Reports",
+    "Admin Panel",
+    "AI Prompt Management",
+    "User Profile"
+  ]
+}
